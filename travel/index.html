@@ -257,6 +257,7 @@
   .foot .l img{height:24px;width:auto}
   .foot .links{display:flex;gap:20px;flex-wrap:wrap}
 </style>
+<link rel="stylesheet" href="/assets/consent.css">
 </head>
 <body>
 
@@ -502,27 +503,7 @@
     });
   })();
 
-  (function () {
-    var KEY = 'b3-consent-meta', PIXEL_ID = '1425340759735335';
-    function read(){ try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-    function write(v){ try { localStorage.setItem(KEY, v); } catch (e) {} }
-    function loadPixel() {
-      if (window.fbq) return;
-      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,
-      'script','https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', PIXEL_ID); fbq('track', 'PageView');
-    }
-    if (read() === 'granted') loadPixel();
-    var re = document.getElementById('consent-reopen');
-    if (re) re.addEventListener('click', function (e) {
-      e.preventDefault();
-      try { localStorage.removeItem(KEY); } catch (err) {}
-      alert('Die Einwilligung wurde zurückgesetzt. Beim nächsten Aufruf der Startseite kannst du neu entscheiden.');
-    });
-  })();
 </script>
+<script src="/assets/consent.js" defer></script>
 </body>
 </html>

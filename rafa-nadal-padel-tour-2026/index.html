@@ -434,7 +434,7 @@
   .city .n{display:block;font-size:clamp(20px,2.6vw,30px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
   .city .v{display:block;margin-top:6px;font-size:14px;color:#B9CECE}
   .city .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
-  .cat{background:var(--petrol-deep);padding:18px 20px;display:flex;justify-content:space-between;
+  .cat{background:var(--petrol-deep);padding:18px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;
     align-items:center;gap:12px;transition:background .18s;color:inherit}
   .cat:hover{background:var(--petrol-lift)}
   .cat span{font-size:14px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
@@ -489,29 +489,9 @@
   .legal ul{margin:10px 0 0;padding-left:20px}
   .legal a{color:var(--neon);text-decoration:underline;text-underline-offset:3px}
   .legal .note{border-left:2px solid var(--neon);padding-left:14px;margin-top:14px;font-size:13px;color:#9FBABA}
-  .foot .links{display:flex;gap:22px}
+  .foot .links{display:flex;flex-wrap:wrap;gap:10px 22px}
   .foot .links a{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
   .foot .links a:hover{color:var(--neon)}
-
-  /* ---------- CONSENT ---------- */
-  .consent{
-    position:fixed;left:0;right:0;bottom:0;z-index:90;
-    background:var(--petrol-deep);border-top:2px solid var(--neon);
-    padding:18px var(--gutter) calc(18px + env(safe-area-inset-bottom,0px));
-    box-shadow:0 -18px 40px rgba(0,0,0,.45);
-  }
-  .consent .inner{width:100%;max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;
-    gap:14px 28px;align-items:center;justify-content:space-between}
-  .consent p{font-size:13px;line-height:1.6;color:#C6D8D8;max-width:72ch}
-  .consent a{color:var(--neon);text-decoration:underline;text-underline-offset:3px}
-  .consent .acts{display:flex;flex-wrap:wrap;gap:10px}
-  .consent button{
-    font-family:inherit;cursor:pointer;background:var(--neon);color:var(--petrol-deep);
-    border:2px solid var(--neon);font-size:12px;font-weight:900;letter-spacing:.14em;
-    text-transform:uppercase;padding:12px 20px;transition:background .18s,color .18s}
-  .consent button:hover{background:transparent;color:var(--neon)}
-  .consent button.sec{background:transparent;color:var(--white);border-color:rgba(255,255,255,.35)}
-  .consent button.sec:hover{border-color:var(--neon);color:var(--neon)}
 
   /* ---------- FOOTER ---------- */
   footer{padding-block:34px 44px}
@@ -523,6 +503,7 @@
   .foot .l .div{width:1px;height:26px;background:rgba(242,242,242,.32);display:block}
   .foot .meta{color:var(--muted)}
 </style>
+<link rel="stylesheet" href="/assets/consent.css">
 </head>
 <body>
 
@@ -915,63 +896,6 @@
   })();
 </script>
 
-<div class="consent" id="consent-bar" role="dialog" aria-label="Einwilligung Marketing-Cookies" hidden>
-  <div class="inner">
-    <p>
-      Wir setzen das Meta-Pixel ein, um die Reichweite unserer Anzeigen auf Facebook und Instagram
-      zu messen. Dabei werden Cookies gesetzt und Daten an Meta übermittelt. Das passiert nur mit
-      Ihrer Einwilligung, die Sie jederzeit widerrufen können. Details in der
-      <a href="/datenschutz/">Datenschutzerklärung</a>.
-    </p>
-    <span class="acts">
-      <button type="button" id="consent-deny" class="sec">Ablehnen</button>
-      <button type="button" id="consent-accept">Akzeptieren</button>
-    </span>
-  </div>
-</div>
-
-<script>
-  (function () {
-    var KEY = 'b3-consent-meta';
-    var PIXEL_ID = '1425340759735335';
-    var bar = document.getElementById('consent-bar');
-
-    function read()  { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-    function write(v){ try { localStorage.setItem(KEY, v); } catch (e) {} }
-
-    function loadPixel() {
-      if (window.fbq) return;
-      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,
-      'script','https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', PIXEL_ID);
-      fbq('track', 'PageView');
-    }
-
-    function show(){ bar.hidden = false; }
-    function hide(){ bar.hidden = true; }
-
-    var choice = read();
-    if (choice === 'granted') { loadPixel(); }
-    else if (choice !== 'denied') { show(); }
-
-    document.getElementById('consent-accept').addEventListener('click', function () {
-      write('granted'); hide(); loadPixel();
-    });
-    document.getElementById('consent-deny').addEventListener('click', function () {
-      write('denied'); hide();
-    });
-    var reopen = document.getElementById('consent-reopen');
-    if (reopen) reopen.addEventListener('click', function (e) {
-      e.preventDefault();
-      try { localStorage.removeItem(KEY); } catch (err) {}
-      show();
-      bar.scrollIntoView({ block: 'nearest' });
-    });
-  })();
-</script>
-
+<script src="/assets/consent.js" defer></script>
 </body>
 </html>

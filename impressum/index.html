@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Impressum | Best of Three Challenge</title>
-<meta name="description" content="Impressum der Best of Three Challenge: Anbieterkennzeichnung der THE COURT GmbH in Unterföhring, Veranstalterhinweise und Rolle bei Reisen.">
+<meta name="description" content="Impressum der Best of Three Challenge: Anbieterkennzeichnung der THE COURT GmbH in Unterföhring mit Handelsregister, Vertretung, Kontakt und Umsatzsteuer-ID.">
 <link rel="canonical" href="https://best-of-three-challenge.com/impressum/">
 <meta property="og:title" content="Impressum | Best of Three Challenge">
-<meta property="og:description" content="Impressum der Best of Three Challenge: Anbieterkennzeichnung der THE COURT GmbH in Unterföhring, Veranstalterhinweise und Rolle bei Reisen.">
+<meta property="og:description" content="Impressum der Best of Three Challenge: Anbieterkennzeichnung der THE COURT GmbH in Unterföhring mit Handelsregister, Vertretung, Kontakt und Umsatzsteuer-ID.">
 <meta property="og:url" content="https://best-of-three-challenge.com/impressum/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
@@ -47,7 +47,7 @@
       "@id": "https://best-of-three-challenge.com/impressum/#webpage",
       "url": "https://best-of-three-challenge.com/impressum/",
       "name": "Impressum | Best of Three Challenge",
-      "description": "Impressum der Best of Three Challenge: Anbieterkennzeichnung der THE COURT GmbH in Unterföhring, Veranstalterhinweise und Rolle bei Reisen.",
+      "description": "Impressum der Best of Three Challenge: Anbieterkennzeichnung der THE COURT GmbH in Unterföhring mit Handelsregister, Vertretung, Kontakt und Umsatzsteuer-ID.",
       "inLanguage": "de-DE",
       "isPartOf": {
         "@id": "https://best-of-three-challenge.com/#website"
@@ -121,39 +121,24 @@ html{color-scheme:dark}body{margin:0}img{max-width:100%}[hidden]{display:none!im
 
   /* ---------- LEGAL ---------- */
   .legal{background:var(--petrol-deep);padding-block:clamp(48px,7vw,88px);border-bottom:1px solid var(--line)}
-  .legal h1{font-size:clamp(26px,4vw,44px)}
-  .legal .doc{max-width:74ch;margin-top:30px}
+  .legal h1{font-size:clamp(26px,4vw,44px);overflow-wrap:break-word}
+  .legal .doc{max-width:74ch;margin-top:30px;overflow-wrap:anywhere}
+  .legal h2,.legal h3,.legal h4{text-wrap:balance}
+  .legal h2{font-size:clamp(20px,2.6vw,28px);line-height:1.1;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+  .legal .doc>h2:first-child{margin-top:0;padding-top:0;border-top:0}
   .legal h3{font-size:13px;letter-spacing:.14em;color:var(--neon);margin-top:34px;text-transform:uppercase}
-  .legal h3:first-of-type{margin-top:0}
-  .legal h2.sub{font-size:clamp(20px,2.6vw,28px);line-height:1.1;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
-  .legal h2.sub + h3{margin-top:22px}
+  .legal h2 + h3{margin-top:22px}
+  .legal h4{font-size:14px;font-weight:700;letter-spacing:.02em;line-height:1.35;color:var(--white);margin:24px 0 0}
+  .legal h3 + h4{margin-top:14px}
   .legal p,.legal li{font-size:14px;line-height:1.7;color:#C6D8D8;margin-top:10px}
-  .legal ul{margin:10px 0 0;padding-left:20px}
-  .legal a{color:var(--neon);text-decoration:underline;text-underline-offset:3px}
+  .legal ul{margin:10px 0 0;padding-left:22px}
+  .legal li{margin-top:6px}
+  .legal strong{color:var(--white);font-weight:700}
+  .legal a{color:var(--neon);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 
-  .foot .links{display:flex;gap:22px}
+  .foot .links{display:flex;flex-wrap:wrap;gap:10px 22px}
   .foot .links a{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
   .foot .links a:hover,.foot .links a[aria-current="page"]{color:var(--neon)}
-
-  /* ---------- CONSENT ---------- */
-  .consent{
-    position:fixed;left:0;right:0;bottom:0;z-index:90;
-    background:var(--petrol-deep);border-top:2px solid var(--neon);
-    padding:18px var(--gutter) calc(18px + env(safe-area-inset-bottom,0px));
-    box-shadow:0 -18px 40px rgba(0,0,0,.45);
-  }
-  .consent .inner{width:100%;max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;
-    gap:14px 28px;align-items:center;justify-content:space-between}
-  .consent p{font-size:13px;line-height:1.6;color:#C6D8D8;max-width:72ch}
-  .consent a{color:var(--neon);text-decoration:underline;text-underline-offset:3px}
-  .consent .acts{display:flex;flex-wrap:wrap;gap:10px}
-  .consent button{
-    font-family:inherit;cursor:pointer;background:var(--neon);color:var(--petrol-deep);
-    border:2px solid var(--neon);font-size:12px;font-weight:900;letter-spacing:.14em;
-    text-transform:uppercase;padding:12px 20px;transition:background .18s,color .18s}
-  .consent button:hover{background:transparent;color:var(--neon)}
-  .consent button.sec{background:transparent;color:var(--white);border-color:rgba(255,255,255,.35)}
-  .consent button.sec:hover{border-color:var(--neon);color:var(--neon)}
 
   /* ---------- FOOTER ---------- */
   footer{padding-block:34px 44px}
@@ -165,6 +150,7 @@ html{color-scheme:dark}body{margin:0}img{max-width:100%}[hidden]{display:none!im
   .foot .l .div{width:1px;height:26px;background:rgba(242,242,242,.32);display:block}
   .foot .meta{color:var(--muted)}
 </style>
+<link rel="stylesheet" href="/assets/consent.css">
 </head>
 <body>
 
@@ -199,67 +185,15 @@ html{color-scheme:dark}body{margin:0}img{max-width:100%}[hidden]{display:none!im
       <span class="label">Rechtliches</span>
       <h1 style="margin-top:18px">Impressum</h1>
       <div class="doc">
-        <h3>Angaben gemäß § 5 DDG</h3>
-        <p>
-          THE COURT GmbH<br>
-          Münchner Str. 15<br>
-          85774 Unterföhring<br>
-          Deutschland
-        </p>
-
-        <h3>Vertreten durch</h3>
-        <p>Geschäftsführer: Martin Gaffal</p>
-
-        <h3>Kontakt</h3>
-        <p>
-          Telefon: +49 (0)151 18175125<br>
-          E-Mail: <a href="mailto:info@padelbee.de">info@padelbee.de</a>
-        </p>
-
-        <h3>Registereintrag</h3>
-        <p>
-          Registergericht: Amtsgericht München<br>
-          Handelsregisternummer: HRB 314787
-        </p>
-
-        <h3>Umsatzsteuer-Identifikationsnummer</h3>
-        <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a UStG: DE464043497</p>
-
-        <h3>Veranstalter der Turniere</h3>
-        <p>
-          Veranstalter der einzelnen Turniere ist jeweils der lokale Padel-Club bzw. der Betreiber
-          der Anlage, auf der das Turnier stattfindet — in München der Scheck Club, in Düsseldorf
-          Mitte Böhler in Meerbusch, in Berlin Padel Ludwigsfelde. Vertragspartner für Anmeldung
-          und Teilnahme ist der jeweilige Veranstalter, nicht die THE COURT GmbH.
-        </p>
-        <p>
-          Die THE COURT GmbH stellt das Format B3 — Best of Three Challenge bereit und betreibt
-          diese Website. Verantwortlich im Sinne des § 5 DDG für die Inhalte dieser Website ist
-          ausschließlich die THE COURT GmbH; die Angaben der jeweiligen Veranstalter finden Sie
-          auf deren eigenen Seiten und in den Anmeldeunterlagen.
-        </p>
-
-        <h3>Hinweis zu den Inhalten</h3>
-        <p>
-          Bei den Informationen auf dieser Website handelt es sich um ein unverbindliches
-          Informationsangebot. Spielzeiten, Rundenlängen und Standortangaben können sich ändern;
-          maßgeblich sind die zum Turniertag bekanntgegebenen Bedingungen.
-        </p>
-
-        <h3>Rolle bei Reisen</h3>
-        <p>
-          Die THE COURT GmbH vermittelt Anfragen an die Rafa Nadal Academy und ist nicht
-          Reiseveranstalter. Vertragspartner für Aufenthalt, Training und sonstige Leistungen ist
-          die Rafa Nadal Academy. Für die Vermittlung erhalten wir eine Provision.
-        </p>
-        <h3>Marken und Bildrechte</h3>
-        <p>
-          „Rafa Nadal Academy" und „Rafa Nadal Academy Padel Tour" sowie die zugehörigen Logos sind
-          Eigentum der jeweiligen Rechteinhaber und werden im Rahmen der Partnerschaft genutzt.
-        </p>
-
-        <h3>Bildnachweise</h3>
-        <p>[Fotograf bzw. Bildquelle der verwendeten Court-Aufnahmen eintragen]</p>
+<p>THE COURT GmbH<br>Münchner Str. 15<br>85774 Unterföhring</p>
+<p>Handelsregister: HRB 314787<br>Registergericht: Amtsgericht München</p>
+<p><strong>Vertreten durch:</strong><br>Martin Gaffal<br>Stefan Möbius</p>
+<h2>Kontakt</h2>
+<p>Telefon: +49 (0)151 18175125<br>E-Mail: info@padelbee.de</p>
+<h2>Umsatzsteuer-ID</h2>
+<p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br>DE464043497</p>
+<h2>Verbraucher&shy;streit&shy;beilegung/Universal&shy;schlichtungs&shy;stelle</h2>
+<p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
       </div>
     </div>
   </section>
@@ -281,63 +215,6 @@ html{color-scheme:dark}body{margin:0}img{max-width:100%}[hidden]{display:none!im
   </div>
 </footer>
 
-<div class="consent" id="consent-bar" role="dialog" aria-label="Einwilligung Marketing-Cookies" hidden>
-  <div class="inner">
-    <p>
-      Wir setzen das Meta-Pixel ein, um die Reichweite unserer Anzeigen auf Facebook und Instagram
-      zu messen. Dabei werden Cookies gesetzt und Daten an Meta übermittelt. Das passiert nur mit
-      Ihrer Einwilligung, die Sie jederzeit widerrufen können. Details in der
-      <a href="/datenschutz/">Datenschutzerklärung</a>.
-    </p>
-    <span class="acts">
-      <button type="button" id="consent-deny" class="sec">Ablehnen</button>
-      <button type="button" id="consent-accept">Akzeptieren</button>
-    </span>
-  </div>
-</div>
-
-<script>
-  (function () {
-    var KEY = 'b3-consent-meta';
-    var PIXEL_ID = '1425340759735335';
-    var bar = document.getElementById('consent-bar');
-
-    function read()  { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-    function write(v){ try { localStorage.setItem(KEY, v); } catch (e) {} }
-
-    function loadPixel() {
-      if (window.fbq) return;
-      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,
-      'script','https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', PIXEL_ID);
-      fbq('track', 'PageView');
-    }
-
-    function show(){ bar.hidden = false; }
-    function hide(){ bar.hidden = true; }
-
-    var choice = read();
-    if (choice === 'granted') { loadPixel(); }
-    else if (choice !== 'denied') { show(); }
-
-    document.getElementById('consent-accept').addEventListener('click', function () {
-      write('granted'); hide(); loadPixel();
-    });
-    document.getElementById('consent-deny').addEventListener('click', function () {
-      write('denied'); hide();
-    });
-    var reopen = document.getElementById('consent-reopen');
-    if (reopen) reopen.addEventListener('click', function (e) {
-      e.preventDefault();
-      try { localStorage.removeItem(KEY); } catch (err) {}
-      show();
-      bar.scrollIntoView({ block: 'nearest' });
-    });
-  })();
-</script>
-
+<script src="/assets/consent.js" defer></script>
 </body>
 </html>
